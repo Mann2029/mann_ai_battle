@@ -1087,7 +1087,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 }
 .chat-panel__header { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); padding-bottom: 0.75rem; }
 .chat-messages { flex: 1; display: grid; gap: 0.75rem; align-content: start; max-height: 420px; overflow-y: auto; padding-right: 0.25rem; }
-.chat-message__role { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: var(--muted); margin-bottom: 0.2rem; }
+.chat-message--user { justify-self: end; max-width: 82%; text-align: right; }
+.chat-message--user .chat-message__body {
+  background: var(--surface-ice); border-color: #BFDBFE; color: var(--ink); text-align: left;
+}
+.chat-message--assistant { justify-self: start; max-width: 85%; }
+.chat-message__role { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: var(--muted); margin-bottom: 0.2rem; display: block; }
 .chat-message__body {
   padding: 0.85rem 1rem; border-radius: 14px; background: var(--surface-lavender);
   border: 1px solid #EDE9FE; font-size: 0.92rem; line-height: 1.55;
