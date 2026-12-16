@@ -11,4 +11,4 @@
 | 7 | Real-World Problem Solution | **PASS** | QR Smart Reporting (PNG download, printable label, camera/upload scan), SLA escalation scheduler, repair evidence & student verification, and recurring problem intelligence. |
 | 8 | Performance Optimization | **PARTIAL** | Route-based code splitting and lazy-loaded 3D (`Campus3DHero` 917 kB) with SVG fallback verified in `vite build`; Lighthouse CLI audit not yet run. |
 | 9 | External API Integration (Gemini) | **PASS** | Live Gemini `gemini-3.5-flash-lite` verified via `python -m scripts.live_ai_smoke` (`Live Gemini classification verified: Water and plumbing`). |
-| 10 | GitHub Connectivity | **PARTIAL** | Git repository initialized with commits, `.gitignore`, `.env.example`, and lockfiles; remote URL not yet configured/pushed (awaiting user's GitHub URL). |
+| 10 | GitHub Connectivity | **PASS** | Connected to `https://github.com/Mann2029/mann_ai_battle.git` (`main` pushed and tracked, `.gitignore` excluding `.env` & `.runtime/`). |
