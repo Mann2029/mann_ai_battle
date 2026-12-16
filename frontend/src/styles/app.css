@@ -668,6 +668,11 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .staff-complaint-row h3 { margin: 0.15rem 0; font-size: 1rem; font-weight: 700; }
 .staff-complaint-row p { margin: 0; color: var(--muted); font-size: 0.86rem; }
 .staff-complaint-row__actions { display: flex; align-items: center; gap: 0.85rem; flex-wrap: wrap; }
+.staff-scope-banner, .admin-source-note {
+  display: flex; align-items: center; gap: 0.65rem; padding: 0.85rem 1.1rem;
+  border-radius: 14px; background: var(--surface-ice); border: 1px solid #DBEAFE;
+  color: var(--brand); font-weight: 600; font-size: 0.9rem; margin-bottom: 1rem;
+}
 
 /* Auth Shell */
 .auth-shell {
