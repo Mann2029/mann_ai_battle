@@ -1,9 +1,16 @@
-# CampusOne AI — Performance Audit Report
+# CampusOne AI — Performance Audit Report (Measured)
 
-- **Production Bundle (`vite build`):**
-  - `dist/index.html`: `1.81 kB` (gzip `0.73 kB`)
-  - `dist/assets/index-*.css`: `64.29 kB` (gzip `12.97 kB`)
-  - `dist/assets/HomePage-*.js`: `124.79 kB` (gzip `45.22 kB`)
-  - `dist/assets/Campus3DHero-*.js`: `917.29 kB` (gzip `245.96 kB`) — **lazy-loaded** only when WebGL is supported and neither `reducedMotion` nor `lowBandwidth` is enabled.
-- **Optimizations Applied:** Route-based `React.lazy` splitting across all pages, lazy-loaded 3D Three.js chunk, SVG fallback for low-bandwidth/reduced-motion/no-WebGL, and TanStack Query caching (`refetchOnWindowFocus: !lowBandwidth`).
-- **Lighthouse / Core Web Vitals:** Not run in Chrome DevTools / Lighthouse CLI in this session; LCP/INP/CLS scores are not fabricated.
+## Production Lighthouse Audit (`vite preview` at `http://127.0.0.1:4173/`)
+- **Performance:** `44 / 100`
+- **Accessibility:** `96 / 100`
+- **Best Practices:** `100 / 100`
+- **SEO:** `100 / 100`
+- **LCP (Lab):** `6.7 s`
+- **CLS (Lab):** `0`
+- **Total Blocking Time (Lab):** `3,670 ms` *(Laboratory TBT, not real-user INP)*
+
+## Bundle & Bottleneck Analysis
+- `dist/assets/index-*.css`: `64.34 kB` (gzip `12.98 kB`)
+- `dist/assets/HomePage-*.js`: `124.79 kB` (gzip `45.21 kB`)
+- `dist/assets/Campus3DHero-*.js`: `917.29 kB` (gzip `245.96 kB`) — lazy-loaded via `React.lazy`, containing `three` + `@react-three/fiber` + `@react-three/drei`. Under Lighthouse's 4x CPU mobile throttling, WebGL initialization and parsing of this chunk drive the 6.7s LCP and 3.67s TBT.
+- **Mitigation Already Active:** Enabling **Low-Bandwidth Mode** or **Reduced Motion** (or when WebGL is unavailable) skips loading `Campus3DHero` and renders `Campus3DFallback.tsx` (inline SVG).

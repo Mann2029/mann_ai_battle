@@ -102,7 +102,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .brand--compact .brand__name { display: none; }
 
 /* Floating Light Glass Public Header */
-.public-shell { min-height: 100vh; background: var(--bg-white); display: flex; flex-direction: column; }
+.public-shell { min-height: 100vh; background: var(--bg-white); display: flex; flex-direction: column; overflow-x: clip; }
 .public-header {
   position: sticky; top: 0.75rem; z-index: 30; margin: 0 auto; width: min(1280px, calc(100% - 2rem));
   background: rgba(255, 255, 255, 0.84); border: 1px solid rgba(226, 232, 240, 0.9);
@@ -144,6 +144,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   position: relative; z-index: 2; max-width: 1280px; margin: 0 auto;
   display: grid; grid-template-columns: 1.02fr 1.08fr; gap: 2.5rem; align-items: center;
 }
+.hero-content > * { min-width: 0; }
 .hero-copy h1 {
   font-size: clamp(2.5rem, 5vw, 4.1rem); font-weight: 800; line-height: 1.05;
   letter-spacing: -0.04em; margin: 0.9rem 0 1.1rem; color: var(--ink);
