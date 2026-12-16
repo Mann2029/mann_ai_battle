@@ -11,6 +11,7 @@ CREATE TABLE `attachments` (
   `filename` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
   `mime` varchar(80) COLLATE utf8mb4_unicode_ci NOT NULL,
   `size` int NOT NULL,
+  `purpose` varchar(30) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'ORIGINAL_EVIDENCE',
   PRIMARY KEY (`id`),
   UNIQUE KEY `filename` (`filename`),
   KEY `user_id` (`user_id`),
@@ -32,6 +33,22 @@ CREATE TABLE `audit_logs` (
   PRIMARY KEY (`id`),
   KEY `actor_id` (`actor_id`),
   CONSTRAINT `audit_logs_ibfk_1` FOREIGN KEY (`actor_id`) REFERENCES `users` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE `campus_location_qr_codes` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `location_id` int NOT NULL,
+  `token_hash` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `is_active` tinyint(1) NOT NULL,
+  `created_by` int NOT NULL,
+  `created_at` datetime NOT NULL,
+  `revoked_at` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `token_hash` (`token_hash`),
+  KEY `created_by` (`created_by`),
+  KEY `ix_campus_location_qr_codes_location_id` (`location_id`),
+  CONSTRAINT `campus_location_qr_codes_ibfk_1` FOREIGN KEY (`location_id`) REFERENCES `campus_locations` (`id`),
+  CONSTRAINT `campus_location_qr_codes_ibfk_2` FOREIGN KEY (`created_by`) REFERENCES `users` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `campus_locations` (
@@ -94,6 +111,51 @@ CREATE TABLE `complaint_comments` (
   CONSTRAINT `complaint_comments_ibfk_2` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+CREATE TABLE `complaint_deadline_history` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `complaint_id` int NOT NULL,
+  `previous_deadline` datetime DEFAULT NULL,
+  `new_deadline` datetime NOT NULL,
+  `changed_by` int NOT NULL,
+  `reason` varchar(500) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `created_at` datetime NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `changed_by` (`changed_by`),
+  KEY `ix_complaint_deadline_history_complaint_id` (`complaint_id`),
+  CONSTRAINT `complaint_deadline_history_ibfk_1` FOREIGN KEY (`complaint_id`) REFERENCES `complaints` (`id`),
+  CONSTRAINT `complaint_deadline_history_ibfk_2` FOREIGN KEY (`changed_by`) REFERENCES `users` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE `complaint_escalations` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `complaint_id` int NOT NULL,
+  `escalation_level` int NOT NULL,
+  `escalated_to` int DEFAULT NULL,
+  `reason` varchar(500) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `created_at` datetime NOT NULL,
+  `acknowledged_at` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `complaint_id` (`complaint_id`,`escalation_level`),
+  KEY `escalated_to` (`escalated_to`),
+  KEY `ix_complaint_escalations_complaint_id` (`complaint_id`),
+  CONSTRAINT `complaint_escalations_ibfk_1` FOREIGN KEY (`complaint_id`) REFERENCES `complaints` (`id`),
+  CONSTRAINT `complaint_escalations_ibfk_2` FOREIGN KEY (`escalated_to`) REFERENCES `users` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE `complaint_resolution_verifications` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `complaint_id` int NOT NULL,
+  `verified_by` int NOT NULL,
+  `verification_status` varchar(30) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `verification_notes` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `created_at` datetime NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `verified_by` (`verified_by`),
+  KEY `ix_complaint_resolution_verifications_complaint_id` (`complaint_id`),
+  CONSTRAINT `complaint_resolution_verifications_ibfk_1` FOREIGN KEY (`complaint_id`) REFERENCES `complaints` (`id`),
+  CONSTRAINT `complaint_resolution_verifications_ibfk_2` FOREIGN KEY (`verified_by`) REFERENCES `users` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 CREATE TABLE `complaint_status_history` (
   `id` int NOT NULL AUTO_INCREMENT,
   `complaint_id` int NOT NULL,
@@ -118,13 +180,24 @@ CREATE TABLE `complaints` (
   `idempotency_key` varchar(80) COLLATE utf8mb4_unicode_ci NOT NULL,
   `analysis` json NOT NULL,
   `created_at` datetime NOT NULL,
+  `location_id` int DEFAULT NULL,
+  `equipment_identifier` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `deadline_at` datetime DEFAULT NULL,
+  `original_deadline_at` datetime DEFAULT NULL,
+  `sla_policy_id` int DEFAULT NULL,
+  `sla_policy_version` int DEFAULT NULL,
+  `escalation_level` int NOT NULL DEFAULT '0',
   PRIMARY KEY (`id`),
   UNIQUE KEY `user_id` (`user_id`,`idempotency_key`),
   KEY `department_id` (`department_id`),
   KEY `ix_complaints_user_id` (`user_id`),
   KEY `ix_complaints_status` (`status`),
+  KEY `fk_complaints_sla` (`sla_policy_id`),
+  KEY `ix_complaints_location_category` (`location_id`,`created_at`),
   CONSTRAINT `complaints_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`),
-  CONSTRAINT `complaints_ibfk_2` FOREIGN KEY (`department_id`) REFERENCES `departments` (`id`)
+  CONSTRAINT `complaints_ibfk_2` FOREIGN KEY (`department_id`) REFERENCES `departments` (`id`),
+  CONSTRAINT `fk_complaints_location` FOREIGN KEY (`location_id`) REFERENCES `campus_locations` (`id`),
+  CONSTRAINT `fk_complaints_sla` FOREIGN KEY (`sla_policy_id`) REFERENCES `sla_policies` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `department_members` (
@@ -216,6 +289,22 @@ CREATE TABLE `lost_found_matches` (
   CONSTRAINT `lost_found_matches_ibfk_2` FOREIGN KEY (`candidate_id`) REFERENCES `lost_found_items` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+CREATE TABLE `maintenance_recommendations` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `recurring_issue_id` int NOT NULL,
+  `recommendation` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `recommendation_source` varchar(30) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `created_at` datetime NOT NULL,
+  `reviewed_by` int DEFAULT NULL,
+  `reviewed_at` datetime DEFAULT NULL,
+  `status` varchar(30) COLLATE utf8mb4_unicode_ci NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `reviewed_by` (`reviewed_by`),
+  KEY `ix_maintenance_recommendations_recurring_issue_id` (`recurring_issue_id`),
+  CONSTRAINT `maintenance_recommendations_ibfk_1` FOREIGN KEY (`recurring_issue_id`) REFERENCES `recurring_issue_groups` (`id`),
+  CONSTRAINT `maintenance_recommendations_ibfk_2` FOREIGN KEY (`reviewed_by`) REFERENCES `users` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 CREATE TABLE `notifications` (
   `id` int NOT NULL AUTO_INCREMENT,
   `user_id` int NOT NULL,
@@ -226,6 +315,32 @@ CREATE TABLE `notifications` (
   PRIMARY KEY (`id`),
   KEY `ix_notifications_user_id` (`user_id`),
   CONSTRAINT `notifications_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE `recurring_issue_groups` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `location_id` int NOT NULL,
+  `category` varchar(80) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `equipment_identifier` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `incident_count` int NOT NULL,
+  `analysis_start` datetime NOT NULL,
+  `analysis_end` datetime NOT NULL,
+  `first_detected_at` datetime NOT NULL,
+  `last_detected_at` datetime NOT NULL,
+  `status` varchar(30) COLLATE utf8mb4_unicode_ci NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `location_id` (`location_id`,`category`,`equipment_identifier`),
+  KEY `ix_recurring_issue_groups_location_id` (`location_id`),
+  CONSTRAINT `recurring_issue_groups_ibfk_1` FOREIGN KEY (`location_id`) REFERENCES `campus_locations` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE `recurring_issue_members` (
+  `recurring_issue_id` int NOT NULL,
+  `complaint_id` int NOT NULL,
+  PRIMARY KEY (`recurring_issue_id`,`complaint_id`),
+  KEY `complaint_id` (`complaint_id`),
+  CONSTRAINT `recurring_issue_members_ibfk_1` FOREIGN KEY (`recurring_issue_id`) REFERENCES `recurring_issue_groups` (`id`),
+  CONSTRAINT `recurring_issue_members_ibfk_2` FOREIGN KEY (`complaint_id`) REFERENCES `complaints` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `refresh_tokens` (
@@ -252,6 +367,21 @@ CREATE TABLE `resources` (
   KEY `ix_resources_semester` (`semester`),
   CONSTRAINT `resources_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE `sla_policies` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `department_id` int DEFAULT NULL,
+  `priority` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `resolution_minutes` int NOT NULL,
+  `escalation_interval_minutes` int NOT NULL,
+  `policy_version` int NOT NULL,
+  `is_active` tinyint(1) NOT NULL,
+  `created_at` datetime NOT NULL,
+  `updated_at` datetime NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `department_id` (`department_id`,`priority`,`policy_version`),
+  CONSTRAINT `sla_policies_ibfk_1` FOREIGN KEY (`department_id`) REFERENCES `departments` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `timetable_entries` (
   `id` int NOT NULL AUTO_INCREMENT,

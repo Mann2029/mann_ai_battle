@@ -18,6 +18,11 @@ class Settings(BaseSettings):
     upload_dir: Path = Path("uploads")
     max_upload_size_mb: int = 5
     rate_limit_per_minute: int = 120
+    recurrence_recent_days: int = Field(30, ge=1)
+    recurrence_recent_count: int = Field(3, ge=2)
+    recurrence_window_days: int = Field(90, ge=1)
+    recurrence_window_count: int = Field(5, ge=2)
+    recurrence_reopen_count: int = Field(2, ge=1)
 
     @model_validator(mode="after")
     def validate_config(self):

@@ -13,7 +13,17 @@ from sqlalchemy.exc import IntegrityError, OperationalError
 from app.core.config import settings
 from app.database.session import db
 from app.api.dependencies import output
-from app.api.v1 import auth, complaints, campus, lost_found, uploads, chatbot, analytics
+from app.api.v1 import (
+    auth,
+    complaints,
+    campus,
+    lost_found,
+    uploads,
+    chatbot,
+    analytics,
+    upgrade,
+    recurrence,
+)
 
 app = FastAPI(title="CampusOne AI", version="1.1.0")
 app.add_middleware(
@@ -135,5 +145,15 @@ def ready(request: Request, session=Depends(db)):
     return output({"database": "ready"}, request)
 
 
-for module in [auth, complaints, campus, lost_found, uploads, chatbot, analytics]:
+for module in [
+    auth,
+    complaints,
+    campus,
+    lost_found,
+    uploads,
+    chatbot,
+    analytics,
+    upgrade,
+    recurrence,
+]:
     app.include_router(module.router, prefix="/api/v1")

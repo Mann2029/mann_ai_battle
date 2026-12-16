@@ -137,6 +137,7 @@ class Attachment(Base):
     filename: Mapped[str] = mapped_column(String(100), unique=True)
     mime: Mapped[str] = mapped_column(String(80))
     size: Mapped[int]
+    purpose: Mapped[str] = mapped_column(String(30), default="ORIGINAL_EVIDENCE")
 
 
 class Notification(Base):

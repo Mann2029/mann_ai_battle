@@ -113,6 +113,31 @@
     ],
     "title": "Body_item_upload_api_v1_lost_found__iid__attachments_post"
   },
+  "Body_repair_evidence_api_v1_complaints__cid__repair_evidence_post": {
+    "properties": {
+      "file": {
+        "type": "string",
+        "format": "binary",
+        "contentMediaType": "application/octet-stream",
+        "title": "File"
+      },
+      "description": {
+        "type": "string",
+        "title": "Description"
+      },
+      "resolution_notes": {
+        "type": "string",
+        "title": "Resolution Notes"
+      }
+    },
+    "type": "object",
+    "required": [
+      "file",
+      "description",
+      "resolution_notes"
+    ],
+    "title": "Body_repair_evidence_api_v1_complaints__cid__repair_evidence_post"
+  },
   "Body_resource_upload_api_v1_resources__rid__attachments_post": {
     "properties": {
       "file": {
@@ -212,6 +237,29 @@
       "location"
     ],
     "title": "EmergencyInput"
+  },
+  "Extension": {
+    "properties": {
+      "minutes": {
+        "type": "integer",
+        "maximum": 525600.0,
+        "minimum": 1.0,
+        "title": "Minutes"
+      },
+      "reason": {
+        "type": "string",
+        "maxLength": 500,
+        "minLength": 10,
+        "title": "Reason"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "minutes",
+      "reason"
+    ],
+    "title": "Extension"
   },
   "FeedbackInput": {
     "properties": {
@@ -470,6 +518,20 @@
     "type": "object",
     "title": "ProfileInput"
   },
+  "QRUpdate": {
+    "properties": {
+      "active": {
+        "type": "boolean",
+        "title": "Active"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "active"
+    ],
+    "title": "QRUpdate"
+  },
   "Register": {
     "properties": {
       "username": {
@@ -519,6 +581,30 @@
         "maxLength": 200,
         "minLength": 1,
         "title": "Location"
+      },
+      "location_id": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "exclusiveMinimum": 0.0
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Location Id"
+      },
+      "equipment_identifier": {
+        "anyOf": [
+          {
+            "type": "string",
+            "maxLength": 100
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Equipment Identifier"
       }
     },
     "additionalProperties": false,
@@ -586,6 +672,29 @@
     ],
     "title": "RoleInput"
   },
+  "SLAUpdate": {
+    "properties": {
+      "resolution_minutes": {
+        "type": "integer",
+        "maximum": 525600.0,
+        "minimum": 1.0,
+        "title": "Resolution Minutes"
+      },
+      "escalation_interval_minutes": {
+        "type": "integer",
+        "maximum": 525600.0,
+        "minimum": 1.0,
+        "title": "Escalation Interval Minutes"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "resolution_minutes",
+      "escalation_interval_minutes"
+    ],
+    "title": "SLAUpdate"
+  },
   "ScheduleInput": {
     "properties": {
       "subject": {
@@ -646,6 +755,7 @@
           "UNDER_REVIEW",
           "ASSIGNED",
           "IN_PROGRESS",
+          "AWAITING_VERIFICATION",
           "RESOLVED",
           "CLOSED",
           "REOPENED",
@@ -731,5 +841,33 @@
       "type"
     ],
     "title": "ValidationError"
+  },
+  "Verify": {
+    "properties": {
+      "action": {
+        "type": "string",
+        "enum": [
+          "CONFIRM",
+          "REJECT",
+          "REOPEN",
+          "OVERRIDE_RESOLVE",
+          "OVERRIDE_CLOSE"
+        ],
+        "title": "Action"
+      },
+      "reason": {
+        "type": "string",
+        "maxLength": 2000,
+        "minLength": 10,
+        "title": "Reason"
+      }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+      "action",
+      "reason"
+    ],
+    "title": "Verify"
   }
 }

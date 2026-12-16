@@ -26,6 +26,7 @@ from app.api.dependencies import (
 )
 from app.services.workflow import allowed
 from app.ai.gemini_client import classify
+from app.services.upgrade import set_deadline
 
 router = APIRouter()
 
@@ -48,6 +49,12 @@ def create(
         if any(getattr(old, k) != v for k, v in body.model_dump().items()):
             raise HTTPException(409, "Idempotency payload mismatch")
         return output(serialized(old), request)
+    if body.location_id:
+        from app.models import Location
+
+        location = session.get(Location, body.location_id)
+        if not location or not location.verified or location.name != body.location:
+            raise HTTPException(422, "Verified location mismatch")
     analysis = classify(body)
     routing = {
         "Electrical": "Electrical",
@@ -99,6 +106,7 @@ def create(
     )
     session.add(row)
     session.flush()
+    set_deadline(session, row, current, "Initial complaint deadline")
     session.add(History(complaint_id=row.id, actor_id=current.id, status="SUBMITTED"))
     return output(serialized(row), request)
 
@@ -154,6 +162,8 @@ def status(
         body.status == "ASSIGNED" and not row.department_id
     ):
         raise HTTPException(409, "Invalid transition")
+    if body.status == "REOPENED":
+        set_deadline(session, row, current, "Reopened complaint", True)
     row.status = body.status
     session.add(History(complaint_id=cid, actor_id=current.id, status=body.status))
     notify(session, row.user_id, f"Complaint {cid}: {body.status}", "COMPLAINT_STATUS")
@@ -206,6 +216,8 @@ def classification(
     if not can_manage(row, current, session):
         raise HTTPException(403, "Assigned staff required")
     row.analysis = {**body.model_dump(), "source": "staff"}
+    if row.deadline_at is None:
+        set_deadline(session, row, current, "Classification deadline")
     audit(session, current, "classification_corrected", cid)
     return output(serialized(row), request)
 

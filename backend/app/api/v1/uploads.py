@@ -12,7 +12,10 @@ router = APIRouter()
 
 def authorize(kind, key, current, session, write=False):
     if kind == "complaint":
-        return visible(key, current, session)
+        row = visible(key, current, session)
+        if write and row.user_id != current.id and current.role != "ADMIN":
+            raise HTTPException(403, "Reporter required")
+        return row
     row = get_or_404(session, Item if kind == "item" else Resource, key)
     if write and row.user_id != current.id and current.role != "ADMIN":
         raise HTTPException(404, "Record not found")

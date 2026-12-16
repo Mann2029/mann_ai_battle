@@ -47,6 +47,13 @@ class Complaint(Base):
     idempotency_key: Mapped[str] = mapped_column(String(80))
     analysis: Mapped[dict] = mapped_column(JSON)
     created_at: Mapped[datetime] = mapped_column(default=now)
+    location_id: Mapped[int | None] = mapped_column(ForeignKey("campus_locations.id"))
+    equipment_identifier: Mapped[str | None] = mapped_column(String(100))
+    deadline_at: Mapped[datetime | None]
+    original_deadline_at: Mapped[datetime | None]
+    sla_policy_id: Mapped[int | None] = mapped_column(ForeignKey("sla_policies.id"))
+    sla_policy_version: Mapped[int | None]
+    escalation_level: Mapped[int] = mapped_column(default=0)
 
 
 class History(Base):
@@ -59,3 +66,5 @@ class History(Base):
 
 
 from app.models.campus import *  # noqa: E402
+
+from app.models.upgrade import *  # noqa: E402
