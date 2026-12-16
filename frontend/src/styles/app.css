@@ -40,6 +40,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   transition: transform var(--motion-micro) var(--ease-standard), box-shadow var(--motion-micro) var(--ease-standard), background var(--motion-micro) ease;
 }
 .button:hover:not(:disabled) { transform: translateY(-1px); }
+.button > span { display: inline-flex; align-items: center; gap: 0.45rem; }
 .button:disabled { opacity: 0.55; cursor: not-allowed; }
 .button--primary {
   background: var(--brand); color: #FFFFFF;
