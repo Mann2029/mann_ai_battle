@@ -1,13 +1,15 @@
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 from sqlalchemy import select
 from app.database.session import Session
 from app.models import (
+    Attachment,
     Complaint,
     Department,
     Emergency,
     History,
-    Location,
     Item,
+    Location,
     Notification,
     Resource,
     Timetable,
@@ -77,24 +79,28 @@ with Session.begin() as session:
             )
 
     if not session.scalar(select(Resource).limit(1)):
-        session.add(
-            Resource(
-                user_id=faculty.id,
-                title="DBMS Normalization & Indexing Notes",
-                description="Complete lecture slides covering 1NF through BCNF and B-Tree indexes.",
-                subject="Database Management Systems",
-                semester=1,
-            )
+        r1 = Resource(
+            user_id=faculty.id,
+            title="DBMS Normalization & Indexing Notes",
+            description="Complete lecture slides covering 1NF through BCNF and B-Tree indexes.",
+            subject="Database Management Systems",
+            semester=1,
         )
-        session.add(
-            Resource(
-                user_id=faculty.id,
-                title="Lab 204 Safety & Equipment Guide",
-                description="Standard operating checklist for laboratory workstations.",
-                subject="Computer Networks Lab",
-                semester=1,
-            )
+        r2 = Resource(
+            user_id=faculty.id,
+            title="Lab 204 Safety & Equipment Guide",
+            description="Standard operating checklist for laboratory workstations.",
+            subject="Computer Networks Lab",
+            semester=1,
         )
+        session.add_all([r1, r2])
+        session.flush()
+        Path("uploads").mkdir(exist_ok=True)
+        pdf_bytes = b"%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF\n"
+        for r in (r1, r2):
+            fname = f"demo-resource-{r.id}.pdf"
+            Path("uploads", fname).write_bytes(pdf_bytes)
+            session.add(Attachment(user_id=faculty.id, resource_id=r.id, filename=fname, mime="application/pdf", size=len(pdf_bytes), purpose="ORIGINAL"))
 
     demo_complaints = [
         ("demo-cmp-1", "Lab 204 AC unit leaking water", "Water is dripping from the ceiling AC unit onto row 3 desks.", "Lab 204", locs["Lab 204"].id, "AC-LAB204-01", "IN_PROGRESS", maint.id if maint else None, "Maintenance", "HIGH"),
