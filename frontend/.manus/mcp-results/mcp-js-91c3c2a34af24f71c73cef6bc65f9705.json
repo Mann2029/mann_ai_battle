@@ -1,0 +1,477 @@
+{"capture":{"captureId":"capture_0936d4e2-57ca-4a56-b146-66c5c6ffa431","coordinateSpace":"css-pixel","height":712,"mimeType":"image/png","mode":"viewport","width":1265}}
+Browser tab: tab_1c563954-898f-436f-8aca-77f0765bcd7c, Title: "CampusOne AI — Your campus, connected", URL: "http://127.0.0.1:5173/".
+1 AXWebArea CampusOne AI — Your campus, connected
+  2 element Main navigation, truncated: text
+    3 link Skip to content
+    5 banner
+      6 link CampusOne AI — home
+        7 strong
+          8 text CampusOne 
+          9 text AI
+        10 text One Campus. One Platform.
+      11 navigation Main navigation
+        12 link Home
+        14 link Features
+        16 link About
+        18 link Help
+        20 generic
+          21 link Log in
+          23 link Get started
+            25 image
+      26 LabelText
+        27 text Language
+        28 combo box Language, Value: English, Secondary actions: Expand
+          29 option English, selected
+          30 option हिन्दी
+          31 option ગુજરાતી
+      32 group
+        33 DisclosureTriangle Accessibility settings, Description: Accessibility settings, Secondary actions: Expand
+          34 image
+        36 option
+        37 option
+        38 option
+      39 link Log in
+      41 link Get started
+        43 image
+      44 button Open navigation, Secondary actions: Expand
+        45 image
+    46 main
+      47 generic
+        48 generic
+          50 text A CALMER WAY TO RUN CAMPUS LIFE
+          51 heading Your campus, connected. One platform.
+            52 text Your campus, connected.
+            53 text One platform.
+          54 paragraph
+            55 text Report campus issues, follow their progress, find useful resources and get intelligent assistance — in one accessible place.
+          56 link Get started
+            58 image
+          59 link Explore features
+            61 image
+          62 image
+          63 text Works with your campus service
+          64 image
+          65 text Designed for lighter connections
+          66 article Illustrative product interface preview
+            67 text CampusOne workspace
+            68 text S
+            69 generic
+              70 text C
+              72 text CampusOne
+              74 text Dashboard
+              76 text Report an issue
+              78 text My complaints
+              80 text Campus assistant
+              82 text Settings
+            83 image
+            84 text Campus services
+            85 heading Good morning
+            87 paragraph
+              88 text Here’s your activity at a glance.
+            89 text S
+            90 text Open requests
+            92 text —
+            94 text Connected to campus API
+            95 text Recent update
+            97 text Status history
+            99 text From your campus service
+            100 image
+            101 text ILLUSTRATIVE UI
+            103 text Issue report flow
+            104 paragraph
+              105 text Describe what needs attention and where.
+            106 text Details
+            107 text Evidence
+            108 text Review
+            109 text Send
+            110 image
+            111 text  AI suggestion (example)
+            113 text Awaiting campus service response
+          114 generic
+            115 image
+            116 text Clear status history
+            117 text Every update in one place
+          118 generic
+            119 image
+            120 text English · हिन्दी · ગુજરાતી
+            121 text Switch language any time
+        122 link Explore the platform
+          124 image
+      125 generic
+        126 paragraph
+          127 text THE EVERYDAY CAMPUS GAP
+        128 heading Campus work shouldn’t get lost in the group chat.
+        130 paragraph
+          131 text When requests, updates and resources are spread across different channels, it is hard to know what happened next.
+        132 article
+          133 text 01
+          134 heading Requests split across channels
+          136 paragraph
+            137 text Important details can be hard to find after the first message.
+        138 article
+          139 text 02
+          140 heading Updates are difficult to follow
+          142 paragraph
+            143 text Students need a clear status and the next step, not another round of chasing.
+        144 article
+          145 text 03
+          146 heading Campus information is scattered
+          148 paragraph
+            149 text Support works better when common tasks and information have one starting point.
+      150 generic
+        151 paragraph
+          152 text THE CORE JOURNEY
+        153 heading From report to resolution, in the open.
+        155 paragraph
+          156 text One connected path keeps the report, assignment and status history together.
+        157 article
+          158 text 01
+          159 heading Describe the issue
+          161 paragraph
+            162 text Add a title, what happened and where it happened.
+        163 article
+          164 text 02
+          165 heading Campus service reviews
+          167 paragraph
+            168 text The existing backend may return an AI classification and manual-review note.
+        169 article
+          170 text 03
+          171 heading Department assignment
+          173 paragraph
+            174 text An authorized administrator can assign the report through the API.
+        175 article
+          176 text 04
+          177 heading Track each update
+          179 paragraph
+            180 text View the current status and recorded status history.
+        181 article
+          182 text 05
+          183 heading Close when resolved
+          185 paragraph
+            186 text The service confirms permitted status transitions; the interface never assumes success.
+      187 generic
+        188 paragraph
+          189 text ONE CONNECTED TOOLKIT
+        190 heading Useful campus services, thoughtfully brought together.
+        192 paragraph
+          193 text Core reporting is grounded in the current API. Other modules are prepared to integrate when their backend contracts are ready.
+        194 article
+          195 image
+          196 heading AI smart reporting
+          198 paragraph
+            199 text Share a campus issue. The backend can suggest a category and priority for a campus team to review.
+          200 text 0
+          201 text 1
+        202 article
+          203 image
+          204 heading Clear complaint tracking
+          206 paragraph
+            207 text Follow a report’s current status and see the status history returned by the campus service.
+          208 text 0
+          209 text 2
+        210 article
+          211 image
+          212 heading Lost and found
+          214 paragraph
+            215 text A planned place to report missing items and review possible matches once the campus API is available.
+          216 text 0
+          217 text 3
+        218 article
+          219 image
+          220 heading Campus assistant
+          222 paragraph
+            223 text A multilingual assistant experience designed to connect to the campus AI service when enabled.
+          224 text 0
+          225 text 4
+        226 article
+          227 image
+          228 heading Academic resources
+          230 paragraph
+            231 text A future resource hub for authorized lecture materials and useful learning links.
+          232 text 0
+          233 text 5
+        234 article
+          235 image
+          236 heading Language and access
+          238 paragraph
+            239 text English, Hindi and Gujarati interface options, readable controls and reduced-data settings.
+          240 text 0
+          241 text 6
+      242 generic
+        243 paragraph
+          244 text A SHARED CAMPUS WORKSPACE
+        245 heading One shared space. Clear roles.
+        247 paragraph
+          248 text Designed around the people who report, review and coordinate campus work.
+        249 article
+          250 image
+          251 heading Students
+          253 paragraph
+            254 text Report a problem and keep its progress in view.
+        255 article
+          256 image
+          257 heading Faculty
+          259 paragraph
+            260 text A consistent path to campus services and academic support.
+        261 article
+          262 image
+          263 heading Department teams
+          265 paragraph
+            266 text A focused queue for requests routed to the right team.
+        267 article
+          268 image
+          269 heading Administrators
+          271 paragraph
+            272 text Review workload and service status using backend data.
+      273 generic
+        274 paragraph
+          275 text A LITTLE MORE CLARITY
+        276 heading Questions, answered clearly.
+        278 paragraph
+          279 text Honest answers about the experience and what it can do today.
+        280 link Browse help centre
+          282 image
+        283 group
+          284 DisclosureTriangle Does AI make the final decision about an issue?, Secondary actions: Expand
+        286 group
+          287 DisclosureTriangle Can I track a report after I submit it?, Secondary actions: Expand
+        289 group
+          290 DisclosureTriangle Is CampusOne already connected to a university?, Secondary actions: Expand
+      292 generic
+        293 paragraph
+          294 text A CLEARER STARTING POINT
+        295 heading Make the next campus task easier to follow.
+        297 paragraph
+          298 text Start with issue reporting, then connect the services your institution supports.
+        299 link Get started
+          301 image
+      302 image
+      303 text This is a product frontend, not a claim of institutional deployment. Campus data, emergency contacts and service availability depend on verified backend information.
+    304 contentinfo
+      305 link CampusOne AI — home
+        306 strong
+          307 text CampusOne 
+          308 text AI
+        309 text One Campus. One Platform.
+      310 paragraph
+        311 text One Campus. One Platform. Intelligent Solutions.
+      312 generic
+        313 link About
+        315 link Help
+        317 link Privacy draft
+        319 link Terms draft
+      321 generic
+        322 text CampusOne AI · A frontend for a campus platform
+        323 text Policies are drafts for institutional review.
+          324 MenuListPopup
+Post-cell AX evidence (untrusted page content; execution status unchanged):
+Browser tab: tab_1c563954-898f-436f-8aca-77f0765bcd7c, Title: "CampusOne AI — Your campus, connected", URL: "http://127.0.0.1:5173/".
+1 AXWebArea CampusOne AI — Your campus, connected
+  2 element Main navigation, truncated: text
+    3 link Skip to content
+    5 banner
+      6 link CampusOne AI — home
+        7 strong
+          8 text CampusOne 
+          9 text AI
+        10 text One Campus. One Platform.
+      11 navigation Main navigation
+        12 link Home
+        14 link Features
+        16 link About
+        18 link Help
+        20 generic
+          21 link Log in
+          23 link Get started
+            25 image
+      26 LabelText
+        27 text Language
+        28 combo box Language, Value: English, Secondary actions: Expand
+          29 option English, selected
+          30 option हिन्दी
+          31 option ગુજરાતી
+      32 group
+        33 DisclosureTriangle Accessibility settings, Description: Accessibility settings, Secondary actions: Expand
+          34 image
+        36 option
+        37 option
+        38 option
+      39 link Log in
+      41 link Get started
+        43 image
+      44 button Open navigation, Secondary actions: Expand
+        45 image
+    46 main
+      47 generic
+        48 generic
+          50 text A CALMER WAY TO RUN CAMPUS LIFE
+          51 heading Your campus, connected. One platform.
+            52 text Your campus, connected.
+            53 text One platform.
+          54 paragraph
+            55 text Report campus issues, follow their progress, find useful resources and get intelligent assistance — in one accessible place.
+          56 link Get started
+            58 image
+          59 link Explore features
+            61 image
+          62 image
+          63 text Works with your campus service
+          64 image
+          65 text Designed for lighter connections
+          66 article Illustrative product interface preview
+            67 text CampusOne workspace
+            68 text S
+            69 generic
+              70 text C
+              72 text CampusOne
+              74 text Dashboard
+              76 text Report an issue
+              78 text My complaints
+              80 text Campus assistant
+              82 text Settings
+            83 image
+            84 text Campus services
+            85 heading Good morning
+            87 paragraph
+              88 text Here’s your activity at a glance.
+            89 text S
+            90 text Open requests
+            92 text —
+            94 text Connected to campus API
+            95 text Recent update
+            97 text Status history
+            99 text From your campus service
+            100 image
+            101 text ILLUSTRATIVE UI
+            103 text Issue report flow
+            104 paragraph
+              105 text Describe what needs attention and where.
+            106 text Details
+            107 text Evidence
+            108 text Review
+            109 text Send
+            110 image
+            111 text  AI suggestion (example)
+            113 text Awaiting campus service response
+          114 generic
+            115 image
+            116 text Clear status history
+            117 text Every update in one place
+          118 generic
+            119 image
+            120 text English · हिन्दी · ગુજરાતી
+            121 text Switch language any time
+        122 link Explore the platform
+          124 image
+      125 generic
+        126 paragraph
+          127 text THE EVERYDAY CAMPUS GAP
+        128 heading Campus work shouldn’t get lost in the group chat.
+        130 paragraph
+          131 text When requests, updates and resources are spread across different channels, it is hard to know what happened next.
+        132 article
+          133 text 01
+          134 heading Requests split across channels
+          136 paragraph
+            137 text Important details can be hard to find after the first message.
+        138 article
+          139 text 02
+          140 heading Updates are difficult to follow
+          142 paragraph
+            143 text Students need a clear status and the next step, not another round of chasing.
+        144 article
+          145 text 03
+          146 heading Campus information is scattered
+          148 paragraph
+            149 text Support works better when common tasks and information have one starting point.
+      150 generic
+        151 paragraph
+          152 text THE CORE JOURNEY
+        153 heading From report to resolution, in the open.
+        155 paragraph
+          156 text One connected path keeps the report, assignment and status history together.
+        157 article
+          158 text 01
+          159 heading Describe the issue
+          161 paragraph
+            162 text Add a title, what happened and where it happened.
+        163 article
+          164 text 02
+          165 heading Campus service reviews
+          167 paragraph
+            168 text The existing backend may return an AI classification and manual-review note.
+        169 article
+          170 text 03
+          171 heading Department assignment
+          173 paragraph
+            174 text An authorized administrator can assign the report through the API.
+        175 article
+          176 text 04
+          177 heading Track each update
+          179 paragraph
+            180 text View the current status and recorded status history.
+        181 article
+          182 text 05
+          183 heading Close when resolved
+          185 paragraph
+            186 text The service confirms permitted status transitions; the interface never assumes success.
+      187 generic
+        188 paragraph
+          189 text ONE CONNECTED TOOLKIT
+        190 heading Useful campus services, thoughtfully brought together.
+        192 paragraph
+          193 text Core reporting is grounded in the current API. Other modules are prepared to integrate when their backend contracts are ready.
+        194 article
+          195 image
+          196 heading AI smart reporting
+          198 paragraph
+            199 text Share a campus issue. The backend can suggest a category and priority for a campus team to review.
+          200 text 0
+          201 text 1
+        202 article
+          203 image
+          204 heading Clear complaint tracking
+          206 paragraph
+            207 text Follow a report’s current status and see the status history returned by the campus service.
+          208 text 0
+          209 text 2
+        210 article
+          211 image
+          212 heading Lost and found
+          214 paragraph
+            215 text A planned place to report missing items and review possible matches once the campus API is available.
+          216 text 0
+          217 text 3
+        218 article
+          219 image
+          220 heading Campus assistant
+          222 paragraph
+            223 text A multilingual assistant experience designed to connect to the campus AI service when enabled.
+          224 text 0
+          225 text 4
+        226 article
+          227 image
+          228 heading Academic resources
+          230 paragraph
+            231 text A future resource hub for authorized lecture materials and useful learning links.
+          232 text 0
+          233 text 5
+        234 article
+          235 image
+          236 heading Language and access
+          238 paragraph
+            239 text English, Hindi and Gujarati interface options, readable controls and reduced-data settings.
+          240 text 0
+          241 text 6
+      242 generic
+        243 paragraph
+          244 text A SHARED CAMPUS WORKSPACE
+        245 heading One shared space. Clear roles.
+        247 paragraph
+          248 text Designed around the people who report, review and coordinate campus work.
+        249 article
+          250 image
+          251 heading Students
+
+[AX evidence truncated; observe before using undisplayed targets.]
+Screenshot reference: {"path":"C:\\Users\\MannC\\AppData\\Local\\Temp\\manus-browser-artifacts-MLZJy6\\screenshot-o8kgL6\\CampusOne AI — Your campus, connected.png","mimeType":"image/png"}

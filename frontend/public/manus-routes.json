@@ -1,0 +1,30 @@
+{
+  "routes": [
+    { "path": "/", "title": "CampusOne AI — Home" },
+    { "path": "/about", "title": "About CampusOne AI" },
+    { "path": "/features", "title": "CampusOne AI Features" },
+    { "path": "/help", "title": "Help and frequently asked questions" },
+    { "path": "/privacy", "title": "Privacy draft — CampusOne AI" },
+    { "path": "/terms", "title": "Terms draft — CampusOne AI" },
+    { "path": "/login", "title": "Sign in — CampusOne AI" },
+    { "path": "/register", "title": "Create a student account — CampusOne AI" },
+    { "path": "/home", "title": "Home redirect" },
+    { "path": "/app", "title": "Campus dashboard — CampusOne AI" },
+    { "path": "/app/complaints", "title": "My complaints — CampusOne AI" },
+    { "path": "/app/complaints/new", "title": "Report an issue — CampusOne AI" },
+    { "path": "/app/complaints/:id", "title": "Complaint details — CampusOne AI" },
+    { "path": "/app/lost-found", "title": "Lost and found — CampusOne AI" },
+    { "path": "/app/lost-found/:id", "title": "Lost and found item details — CampusOne AI" },
+    { "path": "/app/assistant", "title": "Campus assistant — CampusOne AI" },
+    { "path": "/app/timetable", "title": "Timetable — CampusOne AI" },
+    { "path": "/app/resources", "title": "Academic resources — CampusOne AI" },
+    { "path": "/app/campus", "title": "Campus directory — CampusOne AI" },
+    { "path": "/app/notifications", "title": "Notifications — CampusOne AI" },
+    { "path": "/app/emergency", "title": "Emergency information — CampusOne AI" },
+    { "path": "/app/settings", "title": "Settings — CampusOne AI" },
+    { "path": "/faculty", "title": "Faculty dashboard — CampusOne AI" },
+    { "path": "/staff", "title": "Department operations — CampusOne AI" },
+    { "path": "/admin", "title": "Administration — CampusOne AI" },
+    { "path": "/admin/audit", "title": "Audit logs — CampusOne AI" }
+  ]
+}

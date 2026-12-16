@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-labelledby="title">
+  <title id="title">CampusOne AI mark</title>
+  <rect width="48" height="48" rx="14" fill="#14294b"/>
+  <path d="M10 34V20.5L24 11l14 9.5V34" fill="none" stroke="#f6f8fc" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M18 34v-9a6 6 0 0 1 12 0v9" fill="none" stroke="#79ded0" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="10" cy="20" r="2.2" fill="#79ded0"/><circle cx="38" cy="20" r="2.2" fill="#79ded0"/><circle cx="24" cy="11" r="2.2" fill="#79ded0"/>
+</svg>

@@ -1,0 +1,191 @@
+In-app Browser JS state was preserved. Completed actions were not rolled back; refresh stale UI handles and continue only the remaining work.
+{"code":"UNSUPPORTED_CAPABILITY","location":"at <anonymous> (in-app-browser.js:2:210)"}
+Unknown browser method or reference "console". Valid reference topics: hover, input, inspection, locator-recovery, pagination, recovery, screenshots, universal, webmcp, wheel, ax, playwright, locators, frames, events. Use iab.help(topic) or an exact native tool name.
+{"url":"http://127.0.0.1:5174/app","title":"Campus dashboard — CampusOne AI"}
+Post-cell AX evidence (untrusted page content; execution status unchanged):
+Browser tab: tab_9f646435-096b-4dd4-9b3f-b39ddabcdcae, Title: "Campus dashboard — CampusOne AI", URL: "http://127.0.0.1:5174/app".
+2068 AXWebArea Campus dashboard — CampusOne AI
+  2069 element Application navigation
+    2070 link Skip to content
+    2072 complementary Application navigation
+      2073 generic
+        2074 link CampusOne AI — home
+          2075 strong
+            2076 text CampusOne 
+            2077 text AI
+          2078 text One Campus. One Platform.
+        2079 button Collapse sidebar
+          2080 image
+        2081 button Close navigation
+          2082 image
+      2084 text Campus workspace
+      2085 navigation
+        2086 link Dashboard
+        2088 link Report an issue+
+          2089 text Report an issue
+          2090 text +
+        2091 link My complaints
+        2093 link Lost & found
+        2095 link Campus assistant
+        2097 link Timetable
+        2099 link Resources
+        2101 link Campus directory
+        2103 link Notifications
+        2105 link Emergency information
+        2107 link Settings
+      2109 generic
+        2110 image
+        2111 text Need a hand?
+        2112 link Visit help centre 
+          2114 image
+      2115 button demo_studentstudent, Description: demo@student.local
+        2116 strong
+          2117 text demo_student
+        2118 text student
+    2119 banner
+      2120 button Open navigation
+        2121 image
+      2122 generic
+        2123 text CampusOne
+        2124 image
+        2125 strong
+          2126 text Dashboard
+      2127 LabelText
+        2128 text Language
+        2129 combo box Language, Value: English, Secondary actions: Expand
+          2130 option English, selected
+          2131 option हिन्दी
+          2132 option ગુજરાતી
+      2133 group
+        2134 DisclosureTriangle Accessibility settings, Description: Accessibility settings, Secondary actions: Expand
+          2135 image
+        2137 option
+        2138 option
+        2139 option
+      2140 button Notifications
+        2141 image
+      2142 link Profile and settings
+        2143 text D
+    2144 main
+      2145 paragraph
+        2146 text Wednesday, December 16
+      2147 heading Good to see you, demo_student.
+      2149 paragraph
+        2150 text Here's your campus activity at a glance.
+      2151 link Report an issue
+        2152 image
+      2154 generic
+        2155 article
+          2156 paragraph
+            2157 text Your reports
+          2158 heading Total requests
+          2160 image
+          2161 strong
+            2162 text 0
+          2163 paragraph
+            2164 text Total reports returned by the campus service. Student status aggregates are not exposed by a separate endpoint.
+          2165 generic
+            2166 link View all
+              2168 image
+            2169 image
+            2170 text Service data
+        2171 article
+          2172 paragraph
+            2173 text Next lecture
+          2174 alert
+            2175 text errors.unavailable
+            2176 button Try again
+        2178 article
+          2179 generic
+            2180 image
+            2181 text Recent notices
+          2182 alert
+            2183 text errors.unavailable
+            2184 button Try again
+          2186 link Notifications
+            2188 image
+      2189 generic
+        2190 paragraph
+          2191 text Start with a task
+        2192 heading Quick actions
+        2194 generic
+          2195 link Report an issueTell the campus team what needs attention.
+            2196 image
+            2197 strong
+              2198 text Report an issue
+            2199 text Tell the campus team what needs attention.
+            2200 image
+          2201 link Track complaintsReview current status and recorded history.
+            2202 image
+            2203 strong
+              2204 text Track complaints
+            2205 text Review current status and recorded history.
+            2206 image
+          2207 link Lost & foundReport an item or review possible matches.
+            2208 image
+            2209 strong
+              2210 text Lost & found
+            2211 text Report an item or review possible matches.
+            2212 image
+          2213 link Ask Campus AIFind campus information in your language.
+            2214 image
+            2215 strong
+              2216 text Ask Campus AI
+            2217 text Find campus information in your language.
+            2218 image
+          2219 link View timetableSee your current academic schedule.
+            2220 image
+            2221 strong
+              2222 text View timetable
+            2223 text See your current academic schedule.
+            2224 image
+          2225 link Campus directorySearch verified campus locations.
+            2226 image
+            2227 strong
+              2228 text Campus directory
+            2229 text Search verified campus locations.
+            2230 image
+      2231 generic
+        2232 article
+          2233 paragraph
+            2234 text Your activity
+          2235 heading Recent activity
+          2237 link View all
+            2239 image
+          2240 generic
+            2241 heading Nothing to track yet
+            2243 paragraph
+              2244 text When you report a campus issue, its progress will appear here.
+            2245 link Report an issue
+        2247 generic
+          2248 image
+          2249 heading Emergency information
+          2251 paragraph
+            2252 text Verified contact information could not be loaded.
+          2253 link View verified information
+            2255 image
+          2256 image
+          2257 heading Academic resources
+          2259 paragraph
+            2260 text Find resources shared through the campus service.
+          2261 link Open resources
+            2263 image
+      2264 generic
+        2265 image
+        2266 text Report totals, timetable, notifications and emergency details come from current API responses. No unverified campus facts are added.
+    2267 navigation Quick navigation
+      2268 link Dashboard
+        2269 image
+      2271 link Report an issue
+        2272 image
+      2274 link My complaints
+        2275 image
+      2277 link Campus assistant
+        2278 image
+      2280 link Settings
+        2281 image
+    2283 button Close navigation
+      2284 text Close
+    2286 text dashboard
+          2287 MenuListPopup
+Screenshot reference: {"path":"C:\\Users\\MannC\\AppData\\Local\\Temp\\manus-browser-artifacts-MLZJy6\\screenshot-KW8kWd\\Campus dashboard — CampusOne AI.png","mimeType":"image/png"}

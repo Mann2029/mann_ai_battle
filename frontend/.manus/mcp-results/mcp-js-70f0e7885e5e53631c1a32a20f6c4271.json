@@ -1,0 +1,50 @@
+In-app Browser JS state was preserved. Completed actions were not rolled back; refresh stale UI handles and continue only the remaining work.
+{"code":"STALE_PAGE","method":"browser_navigate","callIndex":1,"nextAction":"observe_again"}
+ERROR STALE_PAGE
+{"control":{"documentRevision":"rev_afe2972e-2652-44ab-8cd3-dce72fc233b5","error":{"code":"STALE_PAGE","retryable":true},"requiresSnapshot":true,"status":"error","tabId":"tab_9f646435-096b-4dd4-9b3f-b39ddabcdcae"},"kind":"error","schema":"manus.browser/v1"}
+ERROR STALE_PAGE
+{"control":{"documentRevision":"rev_afe2972e-2652-44ab-8cd3-dce72fc233b5","error":{"code":"STALE_PAGE","retryable":true},"requiresSnapshot":true,"status":"error","tabId":"tab_9f646435-096b-4dd4-9b3f-b39ddabcdcae"},"kind":"error","schema":"manus.browser/v1"}
+Post-cell AX evidence (untrusted page content; execution status unchanged):
+Browser tab: tab_9f646435-096b-4dd4-9b3f-b39ddabcdcae, Title: "Sign in or register — CampusOne AI", URL: "http://127.0.0.1:5174/login".
+491 AXWebArea Sign in or register — CampusOne AI
+  492 element Less chasing. More clarity.
+    493 link CampusOne AI — home
+      494 strong
+        495 text CampusOne 
+        496 text AI
+      497 text One Campus. One Platform.
+    498 image
+    499 paragraph
+      500 text CAMPUSONE WORKSPACE
+    501 heading Less chasing. More clarity.
+      502 text Less chasing.
+      503 LineBreak  
+      504 text More clarity.
+    505 paragraph
+      506 text Keep campus reports, updates and useful services in one place.
+    507 generic
+    508 text Accessible by design · English · हिन्दी · ગુજરાતી
+    509 text Your campus platform, with clear role boundaries.
+    510 image
+    511 paragraph
+      512 text WELCOME BACK
+    513 heading Sign in to CampusOne
+    515 paragraph
+      516 text Use your campus email or username.
+    517 form
+      518 LabelText Email or username
+        520 text field Email or username
+      521 LabelText Password
+        523 text field Password Show password
+        524 button Show password
+          525 image
+      526 button Log in
+    528 paragraph
+      529 text New to CampusOne?
+      530 text  
+      531 link Get started
+    533 paragraph
+      534 text By continuing, you acknowledge that the campus service—not this interface—controls account access and record handling.
+          535 generic
+          536 generic
+Screenshot reference: {"path":"C:\\Users\\MannC\\AppData\\Local\\Temp\\manus-browser-artifacts-MLZJy6\\screenshot-pfiMU1\\Sign in or register — CampusOne AI.png","mimeType":"image/png"}

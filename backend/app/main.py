@@ -24,8 +24,9 @@ from app.api.v1 import (
     upgrade,
     recurrence,
 )
+from app.jobs.scheduler import background_scheduler_lifespan
 
-app = FastAPI(title="CampusOne AI", version="1.1.0")
+app = FastAPI(title="CampusOne AI", version="1.1.0", lifespan=background_scheduler_lifespan)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origins,

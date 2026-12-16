@@ -1,0 +1,195 @@
+In-app Browser JS state was preserved. Completed actions were not rolled back; refresh stale UI handles and continue only the remaining work.
+{"code":"WAIT_TIMEOUT","method":"browser_click","callIndex":1,"nextAction":"observe_again"}
+ERROR WAIT_TIMEOUT cause=preparation_expired stage=input_preparation: The shared input preparation deadline expired without a current completed result; an earlier blocker is not current evidence.
+
+Inspect the reported failure at its known stage and current page evidence; do not repeat unchanged input, broaden the target or replay uncertain effects.
+ERROR WAIT_TIMEOUT
+{"control":{"documentRevision":"rev_e4953828-157c-4277-9fa6-bf38679c594e","error":{"cause":"preparation_expired","code":"WAIT_TIMEOUT","retryable":true,"stage":"input_preparation"},"requiresSnapshot":true,"status":"error","tabId":"tab_9f646435-096b-4dd4-9b3f-b39ddabcdcae"},"kind":"error","schema":"manus.browser/v1"}
+ERROR WAIT_TIMEOUT
+{"control":{"documentRevision":"rev_e4953828-157c-4277-9fa6-bf38679c594e","error":{"cause":"preparation_expired","code":"WAIT_TIMEOUT","retryable":true,"stage":"input_preparation"},"requiresSnapshot":true,"status":"error","tabId":"tab_9f646435-096b-4dd4-9b3f-b39ddabcdcae"},"kind":"error","schema":"manus.browser/v1"}
+Post-cell AX evidence (untrusted page content; execution status unchanged):
+Browser tab: tab_9f646435-096b-4dd4-9b3f-b39ddabcdcae, Title: "Campus dashboard — CampusOne AI", URL: "http://127.0.0.1:5174/app".
+491 AXWebArea Campus dashboard — CampusOne AI
+  492 element Application navigation
+    537 link Skip to content
+    539 complementary Application navigation
+      540 link CampusOne AI — home
+        541 strong
+          542 text CampusOne 
+          543 text AI
+        544 text One Campus. One Platform.
+      742 button Close navigation
+        743 image
+      548 text CAMPUS WORKSPACE
+      549 navigation
+        550 link Dashboard
+        552 link Report an issue +
+          553 text Report an issue
+          554 text +
+        555 link My complaints
+        557 link Lost & found
+        559 link Campus assistant
+        561 link Timetable
+        563 link Resources
+        565 link Campus directory
+        567 link Notifications
+        569 link Emergency information
+        571 link Settings
+      573 image
+      575 text Need a hand?
+      576 link Visit help centre 
+        578 image
+      579 button demo_student Student, Description: demo@student.local
+        580 strong
+          581 text demo_student
+        583 text Student
+    584 banner
+      585 button Open navigation
+        586 image
+      589 strong
+        590 text Dashboard
+      591 LabelText
+        592 text Language
+        593 combo box Language, Value: English, Secondary actions: Expand
+          594 option English, selected
+          595 option हिन्दी
+          596 option ગુજરાતી
+      597 group
+        598 DisclosureTriangle Accessibility settings, Description: Accessibility settings, Secondary actions: Expand
+          599 image
+        601 option
+        602 option
+        603 option
+      604 button Notifications
+        605 image
+      606 link Profile and settings
+        607 text D
+    608 main
+      609 paragraph
+        610 text WEDNESDAY, DECEMBER 16
+      611 heading Good to see you, demo_student.
+      613 paragraph
+        614 text Here’s your campus activity at a glance.
+      615 link Report an issue
+        616 image
+      618 status
+        619 image
+        620 strong
+          621 text DEMO MODE —
+        622 text  displayed records are local examples, not campus data and not a real database connection.
+      623 generic
+        624 article
+          625 paragraph
+            626 text YOUR REPORTS
+          627 heading Total requests
+          629 image
+          630 strong
+            631 text 1
+          632 paragraph
+            633 text Total reports returned by the campus service. Student status aggregates are not exposed by a separate endpoint.
+          634 link View all
+            636 image
+          637 image
+          638 text Service data
+        639 article
+          640 paragraph
+            641 text NEXT LECTURE
+          744 alert
+            745 text errors.unavailable
+            746 button Try again
+        644 article
+          645 image
+          646 text Recent notices
+          748 alert
+            749 text errors.unavailable
+            750 button Try again
+          649 link Notifications
+            651 image
+      652 generic
+        653 paragraph
+          654 text START WITH A TASK
+        655 heading Quick actions
+        657 link Report an issue Tell the campus team what needs attention.
+          658 image
+          659 strong
+            660 text Report an issue
+          662 text Tell the campus team what needs attention.
+          663 image
+        664 link Track complaints Review current status and recorded history.
+          665 image
+          666 strong
+            667 text Track complaints
+          669 text Review current status and recorded history.
+          670 image
+        671 link Lost & found Report an item or review possible matches.
+          672 image
+          673 strong
+            674 text Lost & found
+          676 text Report an item or review possible matches.
+          677 image
+        678 link Ask Campus AI Find campus information in your language.
+          679 image
+          680 strong
+            681 text Ask Campus AI
+          683 text Find campus information in your language.
+          684 image
+        685 link View timetable See your current academic schedule.
+          686 image
+          687 strong
+            688 text View timetable
+          690 text See your current academic schedule.
+          691 image
+        692 link Campus directory Search verified campus locations.
+          693 image
+          694 strong
+            695 text Campus directory
+          697 text Search verified campus locations.
+          698 image
+      699 generic
+        700 article
+          701 paragraph
+            702 text YOUR ACTIVITY
+          703 heading Recent activity
+          705 link View all
+            707 image
+          708 link Demo issue report Demo location (not a campus site) · Jan 15, 2026 Under review
+            709 image
+            710 strong
+              711 text Demo issue report
+            712 image
+            713 text Demo location (not a campus site)
+            714 text ·
+            715 text Jan 15, 2026
+            716 text Under review
+            717 image
+        718 generic
+          719 image
+          720 heading Emergency information
+          722 paragraph
+            723 text Verified contact information could not be loaded.
+          724 link View verified information
+            726 image
+          727 image
+          728 heading Academic resources
+          730 paragraph
+            731 text Find resources shared through the campus service.
+          732 link Open resources
+            734 image
+      735 image
+      736 text Report totals, timetable, notifications and emergency details come from current API responses. No unverified campus facts are added.
+    752 navigation Quick navigation
+      753 link Dashboard
+        754 image
+      756 link Report an issue
+        757 image
+      759 link My complaints
+        760 image
+      762 link Campus assistant
+        763 image
+      765 link Settings
+        766 image
+    737 button Close navigation
+      738 text Close
+    740 text dashboard
+          741 MenuListPopup
+Screenshot reference: {"path":"C:\\Users\\MannC\\AppData\\Local\\Temp\\manus-browser-artifacts-MLZJy6\\screenshot-VjFB7M\\Campus dashboard — CampusOne AI.png","mimeType":"image/png"}

@@ -1,0 +1,140 @@
+In-app Browser JS state was preserved. Completed actions were not rolled back; refresh stale UI handles and continue only the remaining work.
+{"code":"STALE_PAGE","method":"browser_navigate","callIndex":1,"nextAction":"observe_again"}
+ERROR STALE_PAGE
+{"control":{"documentRevision":"rev_032cd051-449b-432e-b917-b47079e05958","error":{"code":"STALE_PAGE","retryable":true},"requiresSnapshot":true,"status":"error","tabId":"tab_9f646435-096b-4dd4-9b3f-b39ddabcdcae"},"kind":"error","schema":"manus.browser/v1"}
+ERROR STALE_PAGE
+{"control":{"documentRevision":"rev_032cd051-449b-432e-b917-b47079e05958","error":{"code":"STALE_PAGE","retryable":true},"requiresSnapshot":true,"status":"error","tabId":"tab_9f646435-096b-4dd4-9b3f-b39ddabcdcae"},"kind":"error","schema":"manus.browser/v1"}
+Post-cell AX evidence (untrusted page content; execution status unchanged):
+Browser tab: tab_9f646435-096b-4dd4-9b3f-b39ddabcdcae, Title: "Report an issue — CampusOne AI", URL: "http://127.0.0.1:5174/app/complaints/new".
+931 AXWebArea Report an issue — CampusOne AI
+  932 element Application navigation
+    933 link Skip to content
+    935 complementary Application navigation
+      936 link CampusOne AI — home
+        937 strong
+          938 text CampusOne 
+          939 text AI
+        940 text One Campus. One Platform.
+      941 button Close navigation
+        942 image
+      944 text CAMPUS WORKSPACE
+      945 navigation
+        946 link Dashboard
+        948 link Report an issue +
+          949 text Report an issue
+          950 text +
+        951 link My complaints
+        953 link Lost & found
+        955 link Campus assistant
+        957 link Timetable
+        959 link Resources
+        961 link Campus directory
+        963 link Notifications
+        965 link Emergency information
+        967 link Settings
+      969 image
+      971 text Need a hand?
+      972 link Visit help centre 
+        974 image
+      975 button demo_student Student, Description: demo@student.local
+        976 strong
+          977 text demo_student
+        979 text Student
+    980 banner
+      981 button Open navigation
+        982 image
+      983 strong
+        984 text Report an issue
+      985 LabelText
+        986 text Language
+        987 combo box Language, Value: English, Secondary actions: Expand
+          988 option English, selected
+          989 option हिन्दी
+          990 option ગુજરાતી
+      991 group
+        992 DisclosureTriangle Accessibility settings, Description: Accessibility settings, Secondary actions: Expand
+          993 image
+        995 option
+        996 option
+        997 option
+      998 button Notifications
+        999 image
+      1000 link Profile and settings
+        1001 text D
+    1002 main
+      1003 paragraph
+        1004 text CAMPUS ISSUES
+      1005 heading Report a campus issue
+      1007 paragraph
+        1008 text Share the details you know. The campus service will review and route your report.
+      1009 link My complaints
+        1010 image
+      1012 status
+        1013 strong
+          1014 text DEMO MODE —
+        1015 text  all records are local examples and no campus backend or database is contacted.
+      1016 generic Report progress
+        1017 text 1
+        1019 text Issue details
+        1020 text 2
+        1022 text Review and send
+      1023 form
+        1024 generic
+          1025 image
+          1026 heading What needs attention?
+          1028 paragraph
+            1029 text Clear details help the campus team route your report.
+          1030 LabelText Short title *
+            1031 text Short title
+            1032 text  
+            1033 emphasis
+              1034 text *
+            1035 text field Short title *
+          1036 LabelText
+            1037 text What happened?
+            1038 text  
+            1039 emphasis
+              1040 text *
+            1041 text field What happened? * Do not include passwords or sensitive personal information. 0/5000
+            1042 generic
+              1043 text Do not include passwords or sensitive personal information.
+              1044 text  
+              1045 text 0
+              1046 text /5000
+          1047 LabelText Where on campus? *
+            1048 text Where on campus?
+            1049 text  
+            1050 emphasis
+              1051 text *
+            1052 text field Where on campus? *
+          1053 image
+          1054 paragraph
+            1055 text Use a verified campus location when available. QR verification is handled by the backend.
+          1056 LabelText Add a photo
+            1057 image
+            1059 text field
+          1060 text Optional image evidence. JPG, PNG or WEBP up to 5 MB.
+          1061 link Cancel
+          1063 button Continue
+            1065 image
+      1066 image
+      1067 text Only share information needed to review the campus issue.
+    1068 navigation Quick navigation
+      1069 link Dashboard
+        1070 image
+      1072 link Report an issue
+        1073 image
+      1075 link My complaints
+        1076 image
+      1078 link Campus assistant
+        1079 image
+      1081 link Settings
+        1082 image
+    1084 button Close navigation
+      1085 text Close
+    1087 text report
+          1088 MenuListPopup
+              1089 generic
+              1090 generic
+              1091 generic
+Screenshot reference: {"path":"C:\\Users\\MannC\\AppData\\Local\\Temp\\manus-browser-artifacts-MLZJy6\\screenshot-03Q0u2\\Report an issue — CampusOne AI.png","mimeType":"image/png"}
