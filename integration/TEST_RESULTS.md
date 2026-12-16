@@ -1,0 +1,1 @@
+18 tests passed against real MySQL 8.0.46. Ruff passed. Migrations 0001/0002 applied to application and separate test databases. Live Gemini classification passed using gemini-3.5-flash-lite. Local Python 3.12; Docker targets Python 3.11. One upstream Starlette/httpx deprecation warning. Frontend and Docker execution not tested.

@@ -1,0 +1,1 @@
+Verified JWT expiry/forgery, refresh rotation, role and ownership restrictions, private claims/files, SQL parameterization, image validation, request limits, CORS and account deactivation. Deployment limitations are in BACKEND_HANDOVER.md.

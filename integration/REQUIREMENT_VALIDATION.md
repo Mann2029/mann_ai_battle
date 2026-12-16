@@ -1,0 +1,1 @@
+Backend covers multilingual data/chat, authentication, MySQL, multiple modules, REST access, campus workflows, bounded APIs and live Gemini. Frontend accessibility/responsiveness/navigation require separate verification. Docker configuration unverified. GitHub remote absent.

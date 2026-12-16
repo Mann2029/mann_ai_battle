@@ -1,0 +1,1 @@
+Alembic migrations are authoritative. Export schema with scripts.export_contracts. Use scripts.seed_database for private demo passwords.

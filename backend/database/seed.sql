@@ -1,0 +1,1 @@
+INSERT IGNORE INTO departments (name) VALUES ('Electrical'),('Maintenance'),('Housekeeping'),('IT'),('Laboratory'),('Security'),('Student Services');

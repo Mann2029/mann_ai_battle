@@ -1,0 +1,1 @@
+Configure DATABASE_URL, JWT_SECRET_KEY, GEMINI_API_KEY, GEMINI_MODEL, CORS_ORIGINS using .env.example. Verified model gemini-3.5-flash-lite. Never commit local credentials.

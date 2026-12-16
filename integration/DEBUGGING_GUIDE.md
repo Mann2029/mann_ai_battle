@@ -1,0 +1,1 @@
+503: MySQL config/readiness. 401: invalid token. 403: role mismatch. 404 may hide private records. 409: duplicate/lifecycle/relationship. 415: upload rejected. AI fallback: verify model/key/quota with scripts.live_ai_smoke.
